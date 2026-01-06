@@ -1,0 +1,156 @@
+:root {
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji",
+    "Segoe UI Emoji";
+  line-height: 1.4;
+  font-weight: 400;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #f6f7fb;
+  color: #0b1220;
+}
+
+.app { max-width: 980px; margin: 0 auto; padding: 20px; }
+
+.header {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 16px;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+}
+
+.title h1 { margin: 6px 0 0; font-size: 18px; }
+.title p { margin: 6px 0 0; }
+
+.badge {
+  display: inline-flex;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #e8efff;
+  color: #1f3a93;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.controls { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+
+.btn {
+  border: 1px solid #d6d9e3;
+  background: white;
+  padding: 8px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.btn.primary { background: #1f3a93; border-color: #1f3a93; color: white; }
+
+.main { margin-top: 16px; }
+
+.card {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+  padding: 18px;
+}
+
+.row { display: flex; gap: 10px; flex-wrap: wrap; margin: 12px 0; }
+
+.list { margin: 12px 0 0; padding: 0; list-style: none; }
+.listItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border: 1px solid #eef0f6;
+  border-radius: 12px;
+  margin-bottom: 10px;
+}
+
+.pill {
+  display: inline-flex;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: #f0f3ff;
+  color: #1f3a93;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.spacer { height: 14px; }
+
+.note {
+  border: 1px dashed #d7dbf0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #fbfbff;
+}
+
+.footer { margin-top: 14px; text-align: center; }
+
+.muted { color: #556070; }
+
+/* ================================
+   View Transition styling examples
+   ================================ */
+
+/* 1) Browser-native type scoping (if supported) */
+:root:active-view-transition-type(navigation-forward)::view-transition-old(root) {
+  animation: vtFadeOut 180ms ease-out both;
+}
+:root:active-view-transition-type(navigation-forward)::view-transition-new(root) {
+  animation: vtSlideInFromRight 220ms ease-out both;
+}
+
+:root:active-view-transition-type(navigation-back)::view-transition-old(root) {
+  animation: vtSlideOutToRight 220ms ease-out both;
+}
+:root:active-view-transition-type(navigation-back)::view-transition-new(root) {
+  animation: vtSlideInFromLeft 220ms ease-out both;
+}
+
+/* 2) Type → class mapping */
+::view-transition-group(.vt-slide-left) { animation-duration: 220ms; }
+::view-transition-new(.vt-slide-left) { animation: vtSlideInFromRight 220ms ease-out both; }
+::view-transition-old(.vt-slide-left) { animation: vtFadeOut 180ms ease-out both; }
+
+::view-transition-group(.vt-slide-right) { animation-duration: 220ms; }
+::view-transition-new(.vt-slide-right) { animation: vtSlideInFromLeft 220ms ease-out both; }
+::view-transition-old(.vt-slide-right) { animation: vtSlideOutToRight 220ms ease-out both; }
+
+::view-transition-group(.vt-fade) { animation-duration: 180ms; }
+::view-transition-new(.vt-fade) { animation: vtFadeIn 180ms ease-out both; }
+::view-transition-old(.vt-fade) { animation: vtFadeOut 160ms ease-out both; }
+
+::view-transition-group(.vt-crossfade) { animation-duration: 180ms; }
+::view-transition-new(.vt-crossfade) { animation: vtFadeIn 180ms ease-out both; }
+::view-transition-old(.vt-crossfade) { animation: vtFadeOut 160ms ease-out both; }
+
+/* Keyframes */
+@keyframes vtFadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes vtFadeOut { from { opacity: 1; } to { opacity: 0; } }
+
+@keyframes vtSlideInFromRight {
+  from { transform: translateX(18px); opacity: 0.7; }
+  to   { transform: translateX(0px);  opacity: 1; }
+}
+
+@keyframes vtSlideInFromLeft {
+  from { transform: translateX(-18px); opacity: 0.7; }
+  to   { transform: translateX(0px);   opacity: 1; }
+}
+
+@keyframes vtSlideOutToRight {
+  from { transform: translateX(0px);  opacity: 1; }
+  to   { transform: translateX(18px); opacity: 0; }
+}
